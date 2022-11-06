@@ -1,0 +1,74 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{tikz}
+
+\tikzset{help lines/.style={very thin, color=blue}}
+
+\begin{document}
+    \begin{tikzpicture}[]
+        % 标记点A, B, C
+        \coordinate[label=left:{$A$}] (A) at (0,2);
+        \coordinate[label=right:{$B$}] (B) at (5,2);
+        \coordinate[label=below right:{$C$}] (C) at (5,0);
+
+        \draw (A) -- (B);
+        \draw (A) -- (C);
+        \draw (B) -- (C);
+        \filldraw (A) circle (.02);
+        \filldraw (B) circle (.02);
+        \filldraw (C) circle (.02);
+        % 绘制椭圆
+        \draw (B) ellipse [x radius=1,y radius=.5];
+        % 简写的等价命令
+        % \draw (B) ellipse (1 and .5);
+
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[]
+        \tikz \draw[thick,rounded corners=8pt]
+(0,0) -- (0,2) -- (1,3.25) -- (2,2) -- (2,0) -- (0,2) -- (2,2) -- (0,0) -- (2,0);
+    \end{tikzpicture}
+
+\begin{tikzpicture}[scale=3]
+    \draw (-1.5,0) -- (1.5,0);
+    \draw (0,-1.5) -- (0,1.5);
+    \draw (0,0) circle [radius=1cm];
+    \draw (0,0) rectangle (0.5,0.5); \draw (-0.5,-0.5) rectangle (-1,-1);
+    \draw[step=.5cm, help lines] (-1.4,-1.4) grid (1.4,1.4);
+  %\draw (0,0) ellipse [x radius=20pt, y radius=10pt];
+  \draw (3mm,0mm) arc [start angle=0, end angle=30, radius=3mm];
+  \draw (0,0)
+arc [start angle=0, end angle=315,
+x radius=1.75cm, y radius=1cm];
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=3]
+    \clip (-0.1,-0.2) rectangle (1.1,0.75);
+    \draw[step=.5cm,gray,very thin] (-1.4,-1.4) grid (1.4,1.4);
+    \draw (-1.5,0) -- (1.5,0);
+    \draw (0,-1.5) -- (0,1.5);
+    \draw (0,0) circle [radius=1cm];
+    \draw (3mm,0mm) arc [start angle=0, end angle=30, radius=3mm];
+\end{tikzpicture}
+\begin{tikzpicture}[scale=3]
+\clip (-0.1,-0.2) rectangle (1.1,0.75); \draw[step=.5cm,gray,very thin] (-1.4,-1.4) grid (1.4,1.4); \draw (-1.5,0) -- (1.5,0);
+\draw (0,-1.5) -- (0,1.5);
+\draw (0,0) circle [radius=1cm];
+\fill[green!20!white] (0,0) -- (3mm,0mm)
+arc [start angle=0, end angle=30, radius=3mm] -- (0,0); 
+\end{tikzpicture}
+
+\begin{tikzpicture}[line width=5pt]
+\draw (0,0) -- (1,0) -- (1,1) -- (0,0);
+\draw (2,0) -- (3,0) -- (3,1) -- cycle; \useasboundingbox (0,1.5); % make bounding box higher
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=3]
+\clip (-0.1,-0.2) rectangle (1.1,0.75);
+\draw[step=.5cm,gray,very thin] (-1.4,-1.4) grid (1.4,1.4);
+\draw (-1.5,0) -- (1.5,0);
+\draw (0,-1.5) -- (0,1.5);
+\draw (0,0) circle [radius=1cm];
+\filldraw[fill=green!20!white, draw=green!50!black] (0,0) -- (3mm,0mm)
+arc [start angle=0, end angle=30, radius=3mm] -- cycle; \end{tikzpicture}
+
+\end{document}
